@@ -20,7 +20,7 @@ func Update(ctx context.Context, d *schema.ResourceData, m interface{}) diag.Dia
 		return diag.FromErr(errors.Wrap(err, "failed to generate"))
 	}
 
-	mapUser, err := conn.IamauthenticatorV1beta1().MapUsers().Get(ctx, p.ObjectMeta.Name, metav1.GetOptions{})
+	mapUser, err := conn.IamauthenticatorV1beta1().MapUsers().Get(ctx, p.Name, metav1.GetOptions{})
 	if err != nil {
 		return diag.FromErr(errors.Wrap(err, "failed get existing MapUser"))
 	}

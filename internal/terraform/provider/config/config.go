@@ -32,7 +32,7 @@ func Func(ctx context.Context, d *schema.ResourceData) (interface{}, diag.Diagno
 	cfg := &rest.Config{}
 
 	// Overriding with static configuration
-	cfg.UserAgent = fmt.Sprintf("HashiCorp/1.0 Terraform")
+	cfg.UserAgent = "HashiCorp/1.0 Terraform"
 
 	if v, ok := d.GetOk(FieldHost); ok {
 		cfg.Host = v.(string)

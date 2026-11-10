@@ -15,7 +15,6 @@ import (
 	iamauthenticatorv1beta1 "github.com/skpr/aws-auth-mapper/apis/iamauthenticator/v1beta1"
 	iamauthenticatorcmaprole "github.com/skpr/aws-auth-mapper/controllers/iamauthenticator/maprole"
 	iamauthenticatorcmapuser "github.com/skpr/aws-auth-mapper/controllers/iamauthenticator/mapuser"
-	// +kubebuilder:scaffold:imports
 )
 
 const (

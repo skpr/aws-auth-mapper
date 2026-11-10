@@ -25,7 +25,7 @@ func Create(ctx context.Context, d *schema.ResourceData, m interface{}) diag.Dia
 		return diag.FromErr(errors.Wrap(err, "failed to create"))
 	}
 
-	d.SetId(out.ObjectMeta.Name)
+	d.SetId(out.Name)
 
 	return nil
 }
