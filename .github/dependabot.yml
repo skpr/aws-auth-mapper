@@ -5,26 +5,27 @@ updates:
     directory: "/"
     schedule:
       interval: weekly
-      day: wednesday
+      day: "tuesday"
       time: "07:30"
       timezone: "Australia/Sydney"
     commit-message:
       prefix: "build"
       include: "scope"
-    cooldown:
-      default-days: 2
     groups:
       gomod-deps:
-        patterns: [ "*" ]
+        patterns:
+          - "*"
       gomod-security-deps:
         applies-to: security-updates
         patterns: [ "*" ]
+    cooldown:
+      default-days: 2
 
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: weekly
-      day: wednesday
+      interval: "weekly"
+      day: "tuesday"
       time: "07:30"
       timezone: "Australia/Sydney"
     commit-message:
