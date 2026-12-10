@@ -1,0 +1,14 @@
+[tools]
+go = "1.27"
+golangci-lint = "2.15"
+
+[env]
+CGO_ENABLED=0
+
+[tasks.lint]
+description = "Linting automatically checks code for errors and style issues"
+run = "golangci-lint run"
+
+[tasks.test]
+description = "Runs the tests (optionally pass a package path, defaults to ./...)"
+run = 'go test -coverprofile=coverage.out {{arg(name="path", default="./...")}}'

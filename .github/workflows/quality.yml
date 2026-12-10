@@ -1,0 +1,42 @@
+name: Quality
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: ⬇️ Git clone the repository
+        uses: actions/checkout@v7
+
+
+      - name: 📦 Install Mise
+        uses: jdx/mise-action@v4
+
+      - name: 🧪 Lint
+        run: mise run lint
+
+  test:
+    name: 📋 Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: ⬇️ Git clone the repository
+        uses: actions/checkout@v7
+
+      - name: 📦 Install Mise
+        uses: jdx/mise-action@v4
+
+      - name: 🧪 Test
+        run: mise run test
+

@@ -20,7 +20,7 @@ func Update(ctx context.Context, d *schema.ResourceData, m interface{}) diag.Dia
 		return diag.FromErr(errors.Wrap(err, "failed to generate"))
 	}
 
-	mapRole, err := conn.IamauthenticatorV1beta1().MapRoles().Get(ctx, p.ObjectMeta.Name, metav1.GetOptions{})
+	mapRole, err := conn.IamauthenticatorV1beta1().MapRoles().Get(ctx, p.Name, metav1.GetOptions{})
 	if err != nil {
 		return diag.FromErr(errors.Wrap(err, "failed get existing MapRole"))
 	}

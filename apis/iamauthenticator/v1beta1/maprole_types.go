@@ -55,7 +55,3 @@ type MapRoleList struct {
 	metav1.ListMeta `json:"metadata,omitempty"`
 	Items           []MapRole `json:"items"`
 }
-
-func init() {
-	SchemeBuilder.Register(&MapRole{}, &MapRoleList{})
-}

@@ -55,7 +55,3 @@ type MapUserList struct {
 	metav1.ListMeta `json:"metadata,omitempty"`
 	Items           []MapUser `json:"items"`
 }
-
-func init() {
-	SchemeBuilder.Register(&MapUser{}, &MapUserList{})
-}

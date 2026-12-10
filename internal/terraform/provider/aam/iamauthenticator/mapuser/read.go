@@ -25,7 +25,7 @@ func Read(ctx context.Context, d *schema.ResourceData, m interface{}) diag.Diagn
 		return diag.FromErr(errors.Wrap(err, "failed to get"))
 	}
 
-	d.Set(FieldName, mapUser.ObjectMeta.Name)
+	d.Set(FieldName, mapUser.Name)
 	d.Set(FieldUserARN, mapUser.Spec.UserARN)
 	d.Set(FieldUsername, mapUser.Spec.Username)
 	d.Set(FieldGroups, mapUser.Spec.Groups)
